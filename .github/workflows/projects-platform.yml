@@ -5,9 +5,7 @@ on:
     branches: ['main']
   workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
 concurrency:
   group: projects-platform
@@ -15,15 +13,9 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-      - name: Build and upload
-        env:
-          PLATFORM: https://projects.andi-rainer.workers.dev
-        run: |
-          curl -fsSL "$PLATFORM/project-deploy.mjs" -o "$RUNNER_TEMP/project-deploy.mjs"
-          node "$RUNNER_TEMP/project-deploy.mjs" "$PLATFORM"
+    permissions:
+      contents: read
+      id-token: write
+    uses: andi-rainer/projects-platform-deploy/.github/workflows/deploy.yml@d99f2de6f9d51a318d01c2367e91b9bb32e87cde # v1.0.0
+    with:
+      platform: https://projects.andi-rainer.workers.dev
